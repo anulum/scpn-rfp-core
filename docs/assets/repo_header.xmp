@@ -29,7 +29,7 @@ SCPN-RFP-CORE — README illustration metadata
           <rdf:li>AI-generated scientific illustration</rdf:li>
         </rdf:Bag>
       </dc:subject>
-      <dc:identifier>urn:sha256:0cabf15f9e63cd0adbb0c86795556e5e9b17893e6ce8adce7247002dd8e1e7ae</dc:identifier>
+      <dc:identifier>urn:sha256:122afba37c569c039ef095910eaac91250fdf86f9d06e07fb2de1e1969e2c5ad</dc:identifier>
       <dc:source>Original illustration urn:sha256:a7a16fd69f4bc3374d45ea59c45a1d8b8e77f283d4bdeb84773491b72e732273. Official color emblem urn:sha256:3c0c4830645783355c9da10bc2bf874ce595df002a0f466f48c0559449c1a4f4.</dc:source>
       <dc:type>Illustration</dc:type>
       <dc:format>image/png</dc:format>
