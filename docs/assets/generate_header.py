@@ -6,23 +6,23 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN RFP Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
-Every image is original generated artwork derived from this repository's
-own domain surface — the reversed-field-pinch F/Θ field programme, the
-Taylor-relaxation threshold it validates, and the edge field reversal
-that defines the owned registry identifier. The right-hand text panel
-states only facts backed by the repository itself.
+Both images are original generated artwork derived from this repository's
+own domain surface — the relaxed-state field profiles with their reversal
+surface and the F/Θ field programme with the Taylor-relaxation threshold.
+The right-hand text panel states only facts backed by the repository
+itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — circular pinch section with the toroidal field
-  out of plane in the core and reversed into the plane at the edge
-  (used by ``README.md``).
 - ``repo_header_field_profiles.png`` — relaxed-state B_phi/B_theta
   radial profiles with the reversal surface marked.
 - ``repo_header_f_theta.png`` — the F-Theta programme curve with the
   Taylor threshold and the F = 0 edge-reversal crossing.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -197,105 +197,6 @@ def _save(fig: Any, plt: Any, name: str) -> None:
     print(f"generated {target}")
 
 
-def generate_reversal_section() -> None:
-    """Generate ``repo_header.png``: the spatial field-reversal section."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    ax.set_xlim(-2.6, 2.6)
-    ax.set_ylim(-1.3, 1.3)
-    ax.set_aspect("equal")
-
-    grid_x = np.linspace(-1.3, 1.3, 200)
-    grid_z = np.linspace(-1.25, 1.25, 200)
-    mesh_x, mesh_z = np.meshgrid(grid_x, grid_z)
-    rho = np.sqrt(mesh_x**2 + mesh_z**2)
-    ax.contourf(
-        mesh_x,
-        mesh_z,
-        np.exp(-rho * 2.6),
-        levels=30,
-        cmap=_glow_cmap(),
-        alpha=0.85,
-    )
-
-    theta = np.linspace(0.0, 2.0 * np.pi, 300)
-    surfaces = [(1.0, 2.2, 0.95), (0.78, 0.7, 0.4), (0.56, 0.7, 0.4), (0.34, 0.7, 0.4)]
-    for radius, lw, alpha in surfaces:
-        ax.plot(
-            radius * np.cos(theta),
-            radius * np.sin(theta),
-            color=CYAN,
-            lw=lw,
-            alpha=alpha,
-        )
-
-    for radius in (0.0, 0.22, 0.45):
-        count = 1 if radius == 0.0 else 6
-        for index in range(count):
-            angle = 2.0 * np.pi * index / max(count, 1)
-            ax.plot(
-                radius * np.cos(angle),
-                radius * np.sin(angle),
-                "o",
-                color="white",
-                ms=4,
-                alpha=0.85,
-                mfc="white",
-            )
-    for index in range(10):
-        angle = 2.0 * np.pi * index / 10
-        ax.plot(
-            0.9 * np.cos(angle),
-            0.9 * np.sin(angle),
-            "x",
-            color=RED,
-            ms=7,
-            mew=1.6,
-            alpha=0.9,
-        )
-    for index in range(12):
-        angle = 2.0 * np.pi * index / 12
-        base_x, base_z = 1.12 * np.cos(angle), 1.12 * np.sin(angle)
-        delta_x, delta_z = -np.sin(angle) * 0.14, np.cos(angle) * 0.14
-        ax.annotate(
-            "",
-            xy=(base_x + delta_x, base_z + delta_z),
-            xytext=(base_x - delta_x, base_z - delta_z),
-            arrowprops={"arrowstyle": "->", "color": PROBE, "lw": 1.2, "alpha": 0.8},
-        )
-
-    ax.text(
-        0,
-        -1.22,
-        "B_φ out of plane (core) · reversed into plane (edge) · B_θ around",
-        color="#445566",
-        fontsize=7.5,
-        fontfamily="monospace",
-        ha="center",
-    )
-    ax.text(
-        1.38,
-        0.95,
-        "⊙ core",
-        color="white",
-        fontsize=9,
-        fontfamily="monospace",
-        alpha=0.8,
-    )
-    ax.text(
-        1.38,
-        0.72,
-        "⊗ edge",
-        color=RED,
-        fontsize=9,
-        fontfamily="monospace",
-        alpha=0.9,
-    )
-    _text_panel(fig, "Relaxed-Current Torus, One Identifier")
-    _save(fig, plt, "repo_header.png")
-
-
 def generate_field_profiles() -> None:
     """Generate ``repo_header_field_profiles.png``: B_phi/B_theta(r)."""
     plt = _pyplot()
@@ -468,6 +369,5 @@ def generate_f_theta() -> None:
 
 
 if __name__ == "__main__":
-    generate_reversal_section()
     generate_field_profiles()
     generate_f_theta()
