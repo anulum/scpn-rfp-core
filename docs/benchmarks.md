@@ -36,7 +36,7 @@ at start 9.91 (other work was running on the host); cores not isolated
 Parameters: 100000 points, 3 warm-up passes, 20 timed passes.
 
 | Backend | P50 µs/point | P95 µs/point | P99 µs/point | mean µs/point | throughput points/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API, always available) | 34.738 | 38.216 | 38.337 | 35.149 | 28787 | measured |
 | `rust_native` (optional build: `rust/`, maturin; fetches the pinned kernel crate) | 2.246 | 2.362 | 2.368 | 2.259 | 445302 | measured |
 

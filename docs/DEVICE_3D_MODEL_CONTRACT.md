@@ -32,7 +32,7 @@ files has to know.
 ## Records
 
 | Record | Schema | Identity |
-|---|---|---|
+| --- | --- | --- |
 | Device configuration | package `DeviceConfiguration` record | `configuration_digest_sha256` |
 | Device geometry | package `DeviceGeometry` record (four SI fields) | `geometry_digest_sha256` |
 | Device model | `scpn.rfp-3d-model.v1` version `1.0.0` | `model_sha256` = SHA-256 of the canonical model record |
@@ -65,7 +65,7 @@ minor radius `a` and major radius `R0` live in the configuration's
 ## Bodies (fixed order, fixed names)
 
 | Node name | Role | Material token | Analytic body |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `plasma_column` | `plasma` | `plasma` | solid cylinder of radius `a` |
 | `vacuum_vessel` | `vacuum_boundary` | `vessel_wall` | annular tube, `a` to `a + t_vessel` |
 | `conducting_shell` | `vacuum_boundary` | `shell_conductor` | annular tube, `a + t_vessel` to `a + t_vessel + t_shell` |
