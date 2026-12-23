@@ -36,10 +36,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
-ROOT: Final = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from scpn_rfp_core.physics import (  # noqa: E402
+from scpn_rfp_core.physics import (
     LEVEL0_RADIAL_STATIONS,
     axis_field,
     bfm_reversal_parameter,
@@ -47,7 +44,9 @@ from scpn_rfp_core.physics import (  # noqa: E402
     radial_station,
     reversal_radius,
 )
-from scpn_rfp_core.physics.numerics import bessel_j1  # noqa: E402
+from scpn_rfp_core.physics.numerics import bessel_j1
+
+ROOT: Final = Path(__file__).resolve().parents[1]
 
 SCHEMA: Final = "scpn-rfp-core.level0-physics-benchmark.v1"
 Point = tuple[float, float, float, float, float]

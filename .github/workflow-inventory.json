@@ -45,6 +45,7 @@
       "file": "reusable-tests.yml",
       "jobs": [
         "run",
+        "versions",
         "rust",
         "cad"
       ],
@@ -112,7 +113,7 @@
         "validate"
       ],
       "kind": "standalone",
-      "owner": "documentation and link validation"
+      "owner": "documentation site, links, accessibility and change fragments"
     },
     {
       "file": "dependency-review.yml",

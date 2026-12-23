@@ -150,6 +150,18 @@ class DeviceGeometry:
 def _number(record: dict[str, Any], field: str) -> float:
     """Return one required real-number field of a record.
 
+    Parameters
+    ----------
+    record
+        Decoded record that holds the field.
+    field
+        Name of the field.
+
+    Returns
+    -------
+    float
+        The value of the field.
+
     Raises
     ------
     DeviceGeometryError

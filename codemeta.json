@@ -1,0 +1,37 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "type": "SoftwareSourceCode",
+  "name": "SCPN RFP Core",
+  "description": "Governed device-family repository for the reversed-field pinch configuration within the SCPN Reactor Systems Research Group. Evidence maturity computational_prototype: a validated device configuration model, diagnostic and clock semantics aligned with the SCPN Phase Orchestrator observability catalogue, level-0 device physics (the cylindrical Bessel-function relaxed state and its field and safety-factor profile), and tessellated and B-rep device models with STL, glTF and STEP exports. All parameter sets are synthetic; no real machine is described, and the claim inventory is empty.",
+  "author": [
+    {
+      "type": "Person",
+      "id": "https://orcid.org/0009-0009-3560-0851",
+      "givenName": "Miroslav",
+      "familyName": "Šotek",
+      "email": "protoscience@anulum.li",
+      "affiliation": {
+        "type": "Organization",
+        "name": "ANULUM"
+      }
+    }
+  ],
+  "license": "https://spdx.org/licenses/AGPL-3.0-or-later",
+  "keywords": [
+    "reversed-field pinch",
+    "fusion energy",
+    "plasma physics",
+    "magnetic confinement",
+    "control systems architecture"
+  ],
+  "version": "0.1.0",
+  "identifier": "https://doi.org/10.5281/zenodo.24958916",
+  "codeRepository": "https://github.com/anulum/scpn-rfp-core",
+  "issueTracker": "https://github.com/anulum/scpn-rfp-core/issues",
+  "programmingLanguage": [
+    "Python",
+    "Rust"
+  ],
+  "developmentStatus": "https://www.repostatus.org/#wip",
+  "url": "https://github.com/anulum/scpn-rfp-core"
+}

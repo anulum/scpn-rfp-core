@@ -85,7 +85,7 @@ SCPN-CONTROL ──admitted ControlAction──► independent machine protectio
 | `studio/portfolio-descriptor.json` | derived Studio descriptor, `not_federated` |
 | `capability-inventory.json` | generated inventory of the three implemented capabilities |
 | `src/scpn_rfp_core/physics/` | level-0 device physics (the Bessel-function relaxed state and its profile, composed record) |
-| `reactor-domain.json` → `kernel_library` | exact pin of `scpn-reactor-kernels` (commit object, kernel-inventory digest, consumed kernel; ADR 0006) |
+| `kernel_library` in `reactor-domain.json` | exact pin of `scpn-reactor-kernels` (commit object, kernel-inventory digest, consumed kernel; ADR 0006) |
 | `rust/` | optional native kernels (`scpn-rfp-rs`, depending on the library's Rust crate at the pinned commit), bit-exact with the Python floor |
 | `benchmarks/` | standard-conformant benchmark and committed local artefact |
 | `docs/CONTROL_ADAPTER_SPECIFICATION.md` | device-owned adapter contract |

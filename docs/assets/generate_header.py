@@ -37,7 +37,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-if TYPE_CHECKING:  # pragma: no cover - typing aid only
+if TYPE_CHECKING:
     from numpy.typing import NDArray
 
 OUT_DIR = Path(__file__).resolve().parent
